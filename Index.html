@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mocidade Jovens Guerreiros</title>
+    <style>
+        /* Variáveis de cores e estilos */
+        :root {
+            --primary: #1a4b8c;
+            --secondary: #2c6cbf;
+            --accent: #f39c12;
+            --light: #f5f5f5;
+            --dark: #333;
+            --success: #27ae60;
+            --danger: #e74c3c;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* Reset e estilos gerais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header e Navegação */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem;
+            border-radius: 4px;
+        }
+
+        nav ul li a:hover {
+            background-color: var(--secondary);
+        }
+
+        .user-actions {
+            display: flex;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #e67e22;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid white;
+            color: white;
+            margin-right: 10px;
+        }
+
+        .btn-outline:hover {
+            background-color: white;
+            color: var(--primary);
+        }
+
+        /* Páginas */
+        .page {
+            display: none;
+            padding: 2rem 0;
+            min-height: calc(100vh - 150px);
+        }
+
+        .active {
+            display: block;
+        }
+
+        /* Página de Login */
+        .login-container {
+            max-width: 400px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .login-container h2 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-options a {
+            color: var(--secondary);
+            text-decoration: none;
+        }
+
+        .form-options a:hover {
+            text-decoration: underline;
+        }
+
+        /* Página Inicial / Feed */
+        .feed {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+
+        .post-form {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .post-form textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            resize: vertical;
+            min-height: 100px;
+            margin-bottom: 1rem;
+        }
+
+        .post-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .post-options {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .post-option {
+            color: var(--secondary);
+            cursor: pointer;
+        }
+
+        .posts {
+            margin-bottom: 2rem;
+        }
+
+        .post {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            margin-bottom: 1.5rem;
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .post-user {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--secondary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        .post-info h3 {
+            margin-bottom: 0.2rem;
+        }
+
+        .post-info span {
+            font-size: 0.8rem;
+            color: #777;
+        }
+
+        .post-content {
+            margin-bottom: 1rem;
+        }
+
+        .post-image {
+            width: 100%;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .post-actions {
+            display: flex;
+            gap: 1rem;
+            border-top: 1px solid #eee;
+            padding-top: 1rem;
+        }
+
+        .post-action {
+            display: flex;
+            align-items: center;
+            color: #777;
+            cursor: pointer;
+        }
+
+        .post-action i {
+            margin-right: 5px;
+        }
+
+        .sidebar {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            height: fit-content;
+        }
+
+        .sidebar h3 {
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .events-list {
+            list-style: none;
+        }
+
+        .event-item {
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .event-item:last-child {
+            border-bottom: none;
+        }
+
+        .event-date {
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .event-title {
+            font-weight: 500;
+        }
+
+        /* Página de Mídia */
+        .media-filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .media-filter {
+            padding: 0.5rem 1rem;
+            background-color: white;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .media-filter.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .media-item {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .media-thumbnail {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .media-info {
+            padding: 1rem;
+        }
+
+        .media-title {
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .media-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #777;
+            font-size: 0.8rem;
+        }
+
+        /* Página de Mensagens */
+        .messages-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 1.5rem;
+            height: 70vh;
+        }
+
+        .contacts-list {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            overflow-y: auto;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .contact-item:hover {
+            background-color: #f9f9f9;
+        }
+
+        .contact-item.active {
+            background-color: #e8f4ff;
+        }
+
+        .contact-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--secondary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        .contact-info h4 {
+            margin-bottom: 0.2rem;
+        }
+
+        .contact-info span {
+            font-size: 0.8rem;
+            color: #777;
+        }
+
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .chat-header {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .message {
+            max-width: 70%;
+            padding: 0.75rem;
+            border-radius: 8px;
+        }
+
+        .message.received {
+            background-color: #f0f0f0;
+            align-self: flex-start;
+        }
+
+        .message.sent {
+            background-color: var(--secondary);
+            color: white;
+            align-self: flex-end;
+        }
+
+        .message-time {
+            font-size: 0.7rem;
+            margin-top: 0.5rem;
+            text-align: right;
+            opacity: 0.7;
+        }
+
+        .chat-input {
+            display: flex;
+            padding: 1rem;
+            border-top: 1px solid #eee;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-right: 10px;
+        }
+
+        /* Página de Eventos */
+        .calendar-container {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.5rem;
+        }
+
+        .calendar-day {
+            text-align: center;
+            font-weight: bold;
+            padding: 0.5rem;
+        }
+
+        .calendar-date {
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .calendar-date:hover {
+            background-color: #f0f0f0;
+        }
+
+        .calendar-date.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .calendar-date.has-event {
+            position: relative;
+        }
+
+        .calendar-date.has-event::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            bottom: 5px;
+        }
+
+        .events-details {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+        }
+
+        .event-detail {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .event-detail:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .event-detail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .event-detail-title {
+            font-weight: 500;
+        }
+
+        .event-detail-date {
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .event-detail-description {
+            margin-bottom: 1rem;
+        }
+
+        .event-detail-meta {
+            display: flex;
+            gap: 1rem;
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        /* Página de Escola Dominical */
+        .sunday-school {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+        }
+
+        .resources-sidebar {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+            height: fit-content;
+        }
+
+        .resources-list {
+            list-style: none;
+        }
+
+        .resource-item {
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .resource-item:last-child {
+            border-bottom: none;
+        }
+
+        .resource-item a {
+            color: var(--secondary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .resource-item a:hover {
+            text-decoration: underline;
+        }
+
+        .resource-item i {
+            margin-right: 10px;
+        }
+
+        .quiz-container {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+        }
+
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .quiz-progress {
+            height: 10px;
+            background-color: #f0f0f0;
+            border-radius: 5px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+
+        .quiz-progress-bar {
+            height: 100%;
+            background-color: var(--accent);
+            border-radius: 5px;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .quiz-question {
+            margin-bottom: 1.5rem;
+        }
+
+        .quiz-options {
+            list-style: none;
+        }
+
+        .quiz-option {
+            padding: 1rem;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .quiz-option:hover {
+            background-color: #f0f0f0;
+        }
+
+        .quiz-option.selected {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .quiz-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+        }
+
+        .quiz-results {
+            text-align: center;
+            display: none;
+        }
+
+        .quiz-score {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 1rem 0;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--accent);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .social-icon:hover {
+            background-color: var(--accent);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                margin-top: 1rem;
+                justify-content: center;
+            }
+
+            .user-actions {
+                margin-top: 1rem;
+            }
+
+            .feed,
+            .sunday-school,
+            .messages-container {
+                grid-template-columns: 1fr;
+            }
+
+            .media-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header e Navegação -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i>⚔️</i> Jovens Guerreiros
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" onclick="showPage('home')">Início</a></li>
+                    <li><a href="#" onclick="showPage('media')">Mídia</a></li>
+                    <li><a href="#" onclick="showPage('messages')">Mensagens</a></li>
+                    <li><a href="#" onclick="showPage('events')">Eventos</a></li>
+                    <li><a href="#" onclick="showPage('sunday-school')">Escola Dominical</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <button class="btn btn-outline" onclick="showPage('profile')">Perfil</button>
+                <button class="btn btn-primary" onclick="logout()">Sair</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="container">
+        <!-- Página de Login -->
+        <section id="login-page" class="page active">
+            <div class="login-container">
+                <h2>Login - Jovens Guerreiros</h2>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email" placeholder="Seu e-mail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Senha</label>
+                        <input type="password" id="password" placeholder="Sua senha" required>
+                    </div>
+                    <div class="form-options">
+                        <label>
+                            <input type="checkbox"> Lembrar-me
+                        </label>
+                        <a href="#">Esqueci minha senha</a>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Entrar</button>
+                </form>
+                <p style="text-align: center; margin-top: 1.5rem;">
+                    Não tem uma conta? <a href="#" style="color: var(--secondary);">Fale com um administrador</a>
+                </p>
+            </div>
+        </section>
+
+        <!-- Página Inicial / Feed -->
+        <section id="home-page" class="page">
+            <div class="feed">
+                <div class="main-content">
+                    <div class="post-form">
+                        <textarea placeholder="O que você está pensando?"></textarea>
+                        <div class="post-actions">
+                            <div class="post-options">
+                                <div class="post-option">📷 Foto</div>
+                                <div class="post-option">🎥 Vídeo</div>
+                                <div class="post-option">📅 Evento</div>
+                            </div>
+                            <button class="btn btn-primary">Publicar</button>
+                        </div>
+                    </div>
+
+                    <div class="posts">
+                        <div class="post">
+                            <div class="post-header">
+                                <div class="post-user">JG</div>
+                                <div class="post-info">
+                                    <h3>Jovens Guerreiros</h3>
+                                    <span>Há 2 horas</span>
+                                </div>
+                            </div>
+                            <div class="post-content">
+                                <p>Olá, guerreiros! Não se esqueçam do nosso encontro especial neste sábado às 19h. Traga um amigo para participar conosco!</p>
+                            </div>
+                            <div class="post-actions">
+                                <div class="post-action">👍 Curtir</div>
+                                <div class="post-action">💬 Comentar</div>
+                                <div class="post-action">↗️ Compartilhar</div>
+                            </div>
+                        </div>
+
+                        <div class="post">
+                            <div class="post-header">
+                                <div class="post-user">MC</div>
+                                <div class="post-info">
+                                    <h3>Maria Clara</h3>
+                                    <span>Ontem às 18:30</span>
+                                </div>
+                            </div>
+                            <div class="post-content">
+                                <p>Compartilhando a bênção do último estudo! 🙌</p>
+                                <img src="https://placehold.co/600x400?text=Imagem+Estudo+Bíblico" class="post-image" alt="Estudo bíblico">
+                            </div>
+                            <div class="post-actions">
+                                <div class="post-action">👍 Curtir (24)</div>
+                                <div class="post-action">💬 Comentar (5)</div>
+                                <div class="post-action">↗️ Compartilhar</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar">
+                    <h3>Próximos Eventos</h3>
+                    <ul class="events-list">
+                        <li class="event-item">
+                            <div class="event-date">15/09</div>
+                            <div class="event-title">Retiro Espiritual</div>
+                        </li>
+                        <li class="event-item">
+                            <div class="event-date">22/09</div>
+                            <div class="event-title">Noite de Louvor</div>
+                        </li>
+                        <li class="event-item">
+                            <div class="event-date">30/09</div>
+                            <div class="event-title">Estudo sobre Fé</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Página de Mídia -->
+        <section id="media-page" class="page">
+            <h2>Galeria de Mídia</h2>
+            <div class="media-filters">
+                <div class="media-filter active">Tudo</div>
+                <div class="media-filter">Fotos</div>
+                <div class="media-filter">Vídeos</div>
+            </div>
+
+            <div class="media-grid">
+                <div class="media-item">
+                    <img src="https://placehold.co/300x200?text=Foto+Evento" class="media-thumbnail" alt="Evento">
+                    <div class="media-info">
+                        <div class="media-title">Retiro 2023</div>
+                        <div class="media-meta">
+                            <span>150 curtidas</span>
+                            <span>15/09/2023</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="media-item">
+                    <img src="https://placehold.co/300x200?text=Video+Estudo" class="media-thumbnail" alt="Vídeo">
+                    <div class="media-info">
+                        <div class="media-title">Estudo sobre Fé</div>
+                        <div class="media-meta">
+                            <span>89 visualizações</span>
+                            <span>10/09/2023</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="media-item">
+                    <img src="https://placehold.co/300x200?text=Foto+Louvor" class="media-thumbnail" alt="Louvor">
+                    <div class="media-info">
+                        <div class="media-title">Noite de Louvor</div>
+                        <div class="media-meta">
+                            <span>203 curtidas</span>
+                            <span>05/09/2023</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="media-item">
+                    <img src="https://placehold.co/300x200?text=Video+Testemunho" class="media-thumbnail" alt="Testemunho">
+                    <div class="media-info">
+                        <div class="media-title">Testemunho do João</div>
+                        <div class="media-meta">
+                            <span>120 visualizações</span>
+                            <span>01/09/2023</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Página de Mensagens -->
+        <section id="messages-page" class="page">
+            <h2>Mensagens</h2>
+            <div class="messages-container">
+                <div class="contacts-list">
+                    <div class="contact-item active">
+                        <div class="contact-avatar">JG</div>
+                        <div class="contact-info">
+                            <h4>Jovens Guerreiros</h4>
+                            <span>Grupo • 25 membros</span>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-avatar">PA</div>
+                        <div class="contact-info">
+                            <h4>Pastor André</h4>
+                            <span>Online</span>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-avatar">MC</div>
+                        <div class="contact-info">
+                            <h4>Maria Clara</h4>
+                            <span>Ontem às 18:30</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-container">
+                    <div class="chat-header">
+                        <div class="contact-avatar">JG</div>
+                        <div class="contact-info">
+                            <h4>Jovens Guerreiros</h4>
+                            <span>25 membros</span>
+                        </div>
+                    </div>
+
+                    <div class="chat-messages">
+                        <div class="message received">
+                            <p>Olá, pessoal! Lembrem-se do encontro de amanhã!</p>
+                            <div class="message-time">15:30</div>
+                        </div>
+                        <div class="message sent">
+                            <p>Opa, estarei lá! Vou levar um amigo também.</p>
+                            <div class="message-time">15:32</div>
+                        </div>
+                        <div class="message received">
+                            <p>Que bom! Todos são bem-vindos! 🙌</p>
+                            <div class="message-time">15:33</div>
+                        </div>
+                    </div>
+
+                    <div class="chat-input">
+                        <input type="text" placeholder="Digite sua mensagem...">
+                        <button class="btn btn-primary">Enviar</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Página de Eventos -->
+        <section id="events-page" class="page">
+            <h2>Eventos e Agendamentos</h2>
+            
+            <div class="calendar-container">
+                <div class="calendar-header">
+                    <h3>Setembro 2023</h3>
+                    <div>
+                        <button class="btn btn-outline" style="color: var(--dark); border-color: #ddd;">‹</button>
+                        <button class="btn btn-outline" style="color: var(--dark); border-color: #ddd;">›</button>
+                    </div>
+                </div>
+                
+                <div class="calendar-grid">
+                    <div class="calendar-day">Dom</div>
+                    <div class="calendar-day">Seg</div>
+                    <div class="calendar-day">Ter</div>
+                    <div class="calendar-day">Qua</div>
+                    <div class="calendar-day">Qui</div>
+                    <div class="calendar-day">Sex</div>
+                    <div class="calendar-day">Sáb</div>
+                    
+                    <!-- Dias do calendário -->
+                    <div class="calendar-date">27</div>
+                    <div class="calendar-date">28</div>
+                    <div class="calendar-date">29</div>
+                    <div class="calendar-date">30</div>
+                    <div class="calendar-date">31</div>
+                    <div class="calendar-date">1</div>
+                    <div class="calendar-date">2</div>
+                    
+                    <div class="calendar-date">3</div>
+                    <div class="calendar-date">4</div>
+                    <div class="calendar-date">5</div>
+                    <div class="calendar-date">6</div>
+                    <div class="calendar-date">7</div>
+                    <div class="calendar-date">8</div>
+                    <div class="calendar-date has-event">9</div>
+                    
+                    <div class="calendar-date">10</div>
+                    <div class="calendar-date">11</div>
+                    <div class="calendar-date">12</div>
+                    <div class="calendar-date">13</div>
+                    <div class="calendar-date">14</div>
+                    <div class="calendar-date has-event">15</div>
+                    <div class="calendar-date">16</div>
+                    
+                    <div class="calendar-date">17</div>
+                    <div class="calendar-date">18</div>
+                    <div class="calendar-date">19</div>
+                    <div class="calendar-date">20</div>
+                    <div class="calendar-date">21</div>
+                    <div class="calendar-date has-event">22</div>
+                    <div class="calendar-date">23</div>
+                    
+                    <div class="calendar-date">24</div>
+                    <div class="calendar-date">25</div>
+                    <div class="calendar-date">26</div>
+                    <div class="calendar-date">27</div>
+                    <div class="calendar-date">28</div>
+                    <div class="calendar-date">29</div>
+                    <div class="calendar-date has-event">30</div>
+                </div>
+            </div>
+            
+            <div class="events-details">
+                <h3>Próximos Eventos</h3>
+                
+                <div class="event-detail">
+                    <div class="event-detail-header">
+                        <div class="event-detail-title">Retiro Espiritual</div>
+                        <div class="event-detail-date">15/09/2023</div>
+                    </div>
+                    <div class="event-detail-description">
+                        <p>Um fim de semana de renovação espiritual e comunhão. Traga sua Bíblia e venha preparado para uma transformação!</p>
+                    </div>
+                    <div class="event-detail-meta">
+                        <span>⏰ 08:00 - 18:00</span>
+                        <span>📍 Acampamento Monte Alto</span>
+                    </div>
+                    <button class="btn btn-primary" style="margin-top: 1rem;">Confirmar Presença</button>
+                </div>
+                
+                <div class="event-detail">
+                    <div class="event-detail-header">
+                        <div class="event-detail-title">Noite de Louvor</div>
+                        <div class="event-detail-date">22/09/2023</div>
+                    </div>
+                    <div class="event-detail-description">
+                        <p>Venha adorar ao Senhor em uma noite especial de louvor e celebração. Traga seu instrumento se desejar participar!</p>
+                    </div>
+                    <div class="event-detail-meta">
+                        <span>⏰ 19:30 - 21:30</span>
+                        <span>📍 Salão Principal</span>
+                    </div>
+                    <button class="btn btn-primary" style="margin-top: 1rem;">Confirmar Presença</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Página de Escola Dominical -->
+        <section id="sunday-school-page" class="page">
+            <h2>Escola Dominical</h2>
+            
+            <div class="sunday-school">
+                <div class="resources-sidebar">
+                    <h3>Recursos</h3>
+                    <ul class="resources-list">
+                        <li class="resource-item">
+                            <a href="#"><i>📕</i> Revista Setembro 2023</a>
+                        </li>
+                        <li class="resource-item">
+                            <a href="#"><i>📗</i> Revista Agosto 2023</a>
+                        </li>
+                        <li class="resource-item">
+                            <a href="#"><i>📘</i> Revista Julho 2023</a>
+                        </li>
+                        <li class="resource-item">
+                            <a href="#"><i>🎥</i> Vídeo Aula: Fé</a>
+                        </li>
+                        <li class="resource-item">
+                            <a href="#"><i>🎥</i> Vídeo Aula: Esperança</a>
+                        </li>
+                    </ul>
+                    
+                    <h3 style="margin-top: 2rem;">Ranking de Pontos</h3>
+                    <ol style="padding-left: 1.5rem;">
+                        <li>João Silva - 350 pts</li>
+                        <li>Maria Oliveira - 320 pts</li>
+                        <li>Pedro Santos - 280 pts</li>
+                        <li>Ana Costa - 250 pts</li>
+                        <li>Carlos Lima - 230 pts</li>
+                    </ol>
+                </div>
+                
+                <div class="quiz-container">
+                    <div class="quiz-header">
+                        <h3>Questionário: Lição da Semana</h3>
+                        <p>Teste seu conhecimento sobre o estudo desta semana</p>
+                    </div>
+                    
+                    <div class="quiz-progress">
+                        <div class="quiz-progress-bar" style="width: 20%;"></div>
+                    </div>
+                    
+                    <div class="quiz-question">
+                        <h4>Pergunta 1 de 5:</h4>
+                        <p>Segundo a lição desta semana, o que a Bíblia diz sobre a fé em Hebreus 11:1?</p>
+                    </div>
+                    
+                    <ul class="quiz-options">
+                        <li class="quiz-option">A) Fé é a certeza das coisas que se esperam, a convicção de fatos que não se veem</li>
+                        <li class="quiz-option">B) Fé é acreditar sem questionar</li>
+                        <li class="quiz-option">C) Fé é um sentimento interior</li>
+                        <li class="quiz-option">D) Fé é confiar apenas no que podemos ver</li>
+                    </ul>
+                    
+                    <div class="quiz-navigation">
+                        <button class="btn btn-outline" style="color: var(--dark); border-color: #ddd;">Anterior</button>
+                        <button class="btn btn-primary">Próxima</button>
+                    </div>
+                    
+                    <div class="quiz-results">
+                        <h3>Questionário Finalizado!</h3>
+                        <p>Você concluiu o questionário sobre a lição desta semana.</p>
+                        <div class="quiz-score">80%</div>
+                        <p>Você acertou 4 de 5 perguntas e ganhou 40 pontos!</p>
+                        <button class="btn btn-primary">Ver Ranking</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h3>Jovens Guerreiros</h3>
+                <p>Uma comunidade de jovens unidos pela fé, buscando crescer espiritualmente e servir a Deus.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-icon">f</a>
+                    <a href="#" class="social-icon">ig</a>
+                    <a href="#" class="social-icon">yt</a>
+                    <a href="#" class="social-icon">in</a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Links Rápidos</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Início</a></li>
+                    <li><a href="#">Mídia</a></li>
+                    <li><a href="#">Mensagens</a></li>
+                    <li><a href="#">Eventos</a></li>
+                    <li><a href="#">Escola Dominical</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contato</h3>
+                <ul class="footer-links">
+                    <li><i>📧</i> contato@jovensguerreiros.com</li>
+                    <li><i>📞</i> (11) 99999-9999</li>
+                    <li><i>📍</i> Rua da Igreja, 123 - Centro</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom container">
+            <p>&copy; 2023 Mocidade Jovens Guerreiros. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Função para alternar entre páginas
+        function showPage(pageId) {
+            // Esconder todas as páginas
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Mostrar a página solicitada
+            document.getElementById(`${pageId}-page`).classList.add('active');
+            
+            // Se for a página de login, esconder o header e footer
+            if (pageId === 'login') {
+                document.querySelector('header').style.display = 'none';
+                document.querySelector('footer').style.display = 'none';
+            } else {
+                document.querySelector('header').style.display = 'block';
+                document.querySelector('footer').style.display = 'block';
+            }
+        }
+
+        // Função de logout
+        function logout() {
+            showPage('login');
+        }
+
+        // Manipular envio do formulário de login
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Simular login bem-sucedido
+            showPage('home');
+        });
+
+        // Inicializar a página de login
+        showPage('login');
+    </script>
+</body>
+</html>
